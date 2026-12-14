@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 import { useScroll, useSpring } from 'framer-motion';
 
 const FRAME_COUNT = 92;
@@ -7,135 +8,149 @@ interface HeroSequenceProps {
     containerRef?: React.RefObject<HTMLElement | null>;
 }
 
+const getFrameSrc = (index: number): string => {
+    const padded = String(index + 1).padStart(2, '0');
+    return `/hero/frame-${padded}.webp`;
+};
+
 export const HeroSequence: React.FC<HeroSequenceProps> = ({ containerRef: externalRef }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const internalRef = useRef<HTMLDivElement>(null);
-    const [images, setImages] = useState<HTMLImageElement[]>([]);
-    const [loadingProgress, setLoadingProgress] = useState(0);
-    const [isLoaded, setIsLoaded] = useState(false);
+    const framesRef = useRef<(HTMLImageElement | null)[]>(Array.from({ length: FRAME_COUNT }, () => null));
 
-    // Track either the provided external ref (the tall "track") or fall back to internal
     const { scrollYProgress } = useScroll({
         target: externalRef || internalRef,
-        offset: ["start start", "end end"]
+        offset: ['start start', 'end end'],
     });
 
-    // Balanced spring for a premium feel that still reacts quickly enough
     const smoothProgress = useSpring(scrollYProgress, {
         stiffness: 45,
         damping: 35,
-        restDelta: 0.0001
+        restDelta: 0.0001,
     });
 
-    // Preload images
     useEffect(() => {
-        let loadedCount = 0;
+        if (typeof window === 'undefined') return;
 
-        const loadImages = async () => {
-            const promises = Array.from({ length: FRAME_COUNT }, (_, i) => {
-                const img = new Image();
-                const index = i + 1;
-                img.src = `/hero/hero profikoch (${index}).jpg`;
-                return new Promise((resolve) => {
-                    img.onload = () => {
-                        loadedCount++;
-                        setLoadingProgress(Math.round((loadedCount / FRAME_COUNT) * 100));
-                        resolve(img);
-                    };
-                    img.onerror = () => {
-                        console.error(`Failed to load frame ${index}`);
-                        loadedCount++;
-                        setLoadingProgress(Math.round((loadedCount / FRAME_COUNT) * 100));
-                        resolve(null);
-                    };
-                });
-            });
-
-            const results = await Promise.all(promises);
-            setImages(results.filter((img): img is HTMLImageElement => img !== null));
-            setIsLoaded(true);
-        };
-
-        loadImages();
-    }, []);
-
-    // Draw Logic
-    useEffect(() => {
+        let cancelled = false;
         const canvas = canvasRef.current;
-        if (!canvas || images.length === 0) return;
+        const ctx = canvas ? canvas.getContext('2d') : null;
 
-        const ctx = canvas.getContext('2d');
-        if (!ctx) return;
+        const findNearestLoadedFrame = (targetIndex: number): HTMLImageElement | null => {
+            const frames = framesRef.current;
+            if (frames[targetIndex]) return frames[targetIndex];
+            for (let offset = 1; offset < FRAME_COUNT; offset++) {
+                if (targetIndex - offset >= 0 && frames[targetIndex - offset]) {
+                    return frames[targetIndex - offset];
+                }
+                if (targetIndex + offset < FRAME_COUNT && frames[targetIndex + offset]) {
+                    return frames[targetIndex + offset];
+                }
+            }
+            return null;
+        };
 
         const render = (progress: number) => {
-            // Use the actual number of successfully loaded images
-            const frameIndex = Math.min(images.length - 1, Math.floor(progress * (images.length - 1)));
-            const image = images[frameIndex];
+            if (!canvas || !ctx) return;
+            const clamped = Math.max(0, Math.min(1, progress));
+            const targetIndex = Math.min(FRAME_COUNT - 1, Math.floor(clamped * (FRAME_COUNT - 1)));
+            const image = findNearestLoadedFrame(targetIndex);
+            if (!image || image.naturalWidth === 0) return;
 
-            if (image) {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                const hRatio = canvas.width / image.width;
-                const vRatio = canvas.height / image.height;
-                const ratio = Math.max(hRatio, vRatio);
+            const hRatio = canvas.width / image.width;
+            const vRatio = canvas.height / image.height;
+            const ratio = Math.max(hRatio, vRatio);
 
-                const centerShift_x = (canvas.width - image.width * ratio) / 2;
-                const centerShift_y = (canvas.height - image.height * ratio) / 2;
+            const centerShiftX = (canvas.width - image.width * ratio) / 2;
+            const centerShiftY = (canvas.height - image.height * ratio) / 2;
 
-                ctx.drawImage(
-                    image,
-                    0, 0, image.width, image.height,
-                    centerShift_x, centerShift_y, image.width * ratio, image.height * ratio
-                );
-            }
+            ctx.drawImage(
+                image,
+                0,
+                0,
+                image.width,
+                image.height,
+                centerShiftX,
+                centerShiftY,
+                image.width * ratio,
+                image.height * ratio
+            );
         };
 
-        const unsubscribe = smoothProgress.on("change", (latest) => {
-            requestAnimationFrame(() => render(latest));
-        });
-
-        // Initial render
-        render(smoothProgress.get());
-
         const handleResize = () => {
-            const dpr = window.devicePixelRatio || 1;
+            if (!canvas) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = window.innerWidth * dpr;
             canvas.height = window.innerHeight * dpr;
             render(smoothProgress.get());
         };
 
+        handleResize();
         window.addEventListener('resize', handleResize);
         window.addEventListener('orientationchange', handleResize);
-        handleResize();
+
+        const unsubscribe = smoothProgress.on('change', (latest) => {
+            requestAnimationFrame(() => render(latest));
+        });
+
+        // Progressive non-blocking background preloading of frames
+        const loadFrame = (index: number) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = getFrameSrc(index);
+            img.onload = () => {
+                if (cancelled) return;
+                framesRef.current[index] = img;
+                if (index === 0) {
+                    render(smoothProgress.get());
+                }
+            };
+        };
+
+        loadFrame(0);
+        let nextIndex = 1;
+        const scheduleBatch = () => {
+            if (cancelled) return;
+            const batchEnd = Math.min(FRAME_COUNT, nextIndex + 6);
+            while (nextIndex < batchEnd) {
+                loadFrame(nextIndex);
+                nextIndex++;
+            }
+            if (nextIndex < FRAME_COUNT) {
+                window.setTimeout(scheduleBatch, 60);
+            }
+        };
+        const startTimer = window.setTimeout(scheduleBatch, 120);
 
         return () => {
+            cancelled = true;
+            window.clearTimeout(startTimer);
             unsubscribe();
             window.removeEventListener('resize', handleResize);
+            window.removeEventListener('orientationchange', handleResize);
         };
-    }, [images, smoothProgress, isLoaded]);
-
-    if (!isLoaded) {
-        return (
-            <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-primary text-background-cream">
-                <div className="w-64 h-2 bg-primary-dark/30 rounded-full overflow-hidden border border-support-blue/30">
-                    <div
-                        className="h-full bg-primary-red transition-all duration-300 ease-out"
-                        style={{ width: `${loadingProgress}%` }}
-                    />
-                </div>
-                <p className="mt-4 font-mono text-sm text-support-blue">{loadingProgress}% geladen</p>
-            </div>
-        );
-    }
+    }, [smoothProgress]);
 
     return (
         <div ref={internalRef} className="absolute inset-0 overflow-hidden bg-primary-dark">
+            <img
+                src="/hero/frame-01.webp"
+                alt=""
+                width={1600}
+                height={895}
+                fetchPriority="high"
+                decoding="async"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover z-0"
+            />
             <canvas
                 ref={canvasRef}
-                className="w-full h-full object-cover relative z-0"
+                aria-hidden="true"
+                className="w-full h-full object-cover relative z-[1]"
             />
-            {/* Subtle overlay to blend the image sequence with the dark brand colors */}
-            <div className="absolute inset-0 bg-primary-dark/10 pointer-events-none z-10" />
+            <div className="absolute inset-0 bg-primary-dark/25 pointer-events-none z-10" />
         </div>
     );
 };

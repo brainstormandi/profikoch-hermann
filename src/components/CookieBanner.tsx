@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShieldCheck, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from './ui/Button';
 
 export const CookieBanner = () => {
@@ -44,7 +45,7 @@ export const CookieBanner = () => {
                             <p className="text-primary/70 text-sm leading-relaxed">
                                 Wir nutzen Cookies, um die Nutzererfahrung auf unserer Website zu verbessern.
                                 Einige sind essenziell, während andere uns helfen, diese Website und Ihre Erfahrung zu optimieren.
-                                Details finden Sie in unserer <a href="#" className="underline hover:text-primary-red transition-colors">Datenschutzerklärung</a>.
+                                Details finden Sie in unserer <Link to="/datenschutz" className="underline hover:text-primary-red transition-colors">Datenschutzerklärung</Link>.
                             </p>
                         </div>
 

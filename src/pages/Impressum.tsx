@@ -35,9 +35,9 @@ export const Impressum = () => {
                                 <div>
                                     <h2 className="text-xs uppercase tracking-widest text-primary/40 font-mono mb-4">Kontakt</h2>
                                     <div className="text-xl text-primary leading-relaxed">
-                                        <p>Mobil: +43 676 73 44 834</p>
+                                        <p>Mobil: <a href="tel:+436767344834" className="hover:text-primary-red transition-colors">+43 676 73 44 834</a></p>
                                         <p>E-Mail: <a href="mailto:stoegerhermann4@gmail.com" className="text-primary-red hover:underline transition-all">stoegerhermann4@gmail.com</a></p>
-                                        <p>Web: <a href="https://hermann-stöger-küchenmeister.at" className="text-primary-red hover:underline transition-all">www.hermann-stöger-küchenmeister.at</a></p>
+                                        <p>Web: <a href="https://hermann-stöger-küchenmeister.at" className="text-primary-red hover:underline transition-all">hermann-stöger-küchenmeister.at</a></p>
                                     </div>
                                 </div>
                             </section>

@@ -5,6 +5,8 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: 'primary' | 'secondary' | 'ghost';
     fullWidth?: boolean;
     href?: string;
+    target?: string;
+    rel?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -12,6 +14,8 @@ export const Button: React.FC<ButtonProps> = ({
     variant = 'primary',
     fullWidth = false,
     href,
+    target,
+    rel,
     children,
     ...props
 }) => {
@@ -32,7 +36,15 @@ export const Button: React.FC<ButtonProps> = ({
 
     if (href) {
         return (
-            <a href={href} className={finalClassName}>
+            <a
+                href={href}
+                target={target}
+                rel={rel}
+                aria-label={props['aria-label']}
+                title={props.title}
+                onClick={props.onClick as unknown as React.MouseEventHandler<HTMLAnchorElement>}
+                className={finalClassName}
+            >
                 {children}
             </a>
         );
@@ -41,7 +53,7 @@ export const Button: React.FC<ButtonProps> = ({
     return (
         <button
             className={finalClassName}
-            {...(props as React.ButtonHTMLAttributes<HTMLButtonElement>)}
+            {...props}
         >
             {children}
         </button>

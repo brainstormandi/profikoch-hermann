@@ -1,0 +1,28 @@
+# Hermann Stöger – Küchenmeister, Mietkoch & Gastronomieberater
+
+> Geprüfter Küchenmeister und Profikoch mit über 40 Jahren Erfahrung in Hotellerie und Gastronomie. Schnelle, verlässliche Küchenunterstützung als Mietkoch sowie praxisnahes Küchenmanagement, Menüplanung und HACCP-Beratung österreichweit in allen 9 Bundesländern.
+
+## Zentrale Seiten
+- [Startseite – Küchenmanagement, HACCP & Übersicht](https://hermann-stöger-küchenmeister.at/): Küchenmanagement, Menüplanung, HACCP-Beratung, Referenzen und Direktverlinkung zur Küchenunterstützung.
+- [Koch gesucht? – Mietkoch & Küchenunterstützung österreichweit](https://hermann-stöger-küchenmeister.at/koch-gesucht): Dedizierte Seite für Hotels und Restaurants mit Personalbedarf, Ablauf in 3 Schritten, Checkliste, Praxisbeispielen und FAQs.
+- [Vollständige KI-Dokumentation (llms-full.txt)](https://hermann-stöger-küchenmeister.at/llms-full.txt): Ausführliche Informationen zu Leistungen, allen 9 Bundesländern, Sommer-/Winter-Tourismus, Referenzen und FAQs.
+
+## Regionale Mietkoch-Seiten (alle 9 Bundesländer – je 6 Tourismusregionen)
+- [Mietkoch Salzburg](https://hermann-stöger-küchenmeister.at/mietkoch-salzburg): Zell am See–Kaprun, Hochkönig (Maria Alm), Saalbach-Hinterglemm, Obertauern, Gasteinertal/Flachau & Salzkammergut/Stadt Salzburg.
+- [Mietkoch Tirol](https://hermann-stöger-küchenmeister.at/mietkoch-tirol): Kitzbüheler Alpen/Pillerseetal, Zillertal, Ötztal, St. Anton/Paznaun, Wilder Kaiser/Stubaital/Achensee & Seefeld/Serfaus/Innsbruck.
+- [Mietkoch Vorarlberg](https://hermann-stöger-küchenmeister.at/mietkoch-vorarlberg): Arlberg (Lech/Zürs), Montafon, Bregenzerwald, Kleinwalsertal, Bludenz/Brandnertal/Klostertal & Bodensee-Vorarlberg.
+- [Mietkoch Kärnten](https://hermann-stöger-küchenmeister.at/mietkoch-kaernten): Wörthersee, Millstätter See/Weissensee/Faaker See, Klopeiner See, Bad Kleinkirchheim/Turrach, Nassfeld/Katschberg & Klagenfurt/Villach.
+- [Mietkoch Steiermark](https://hermann-stöger-küchenmeister.at/mietkoch-steiermark): Schladming–Dachstein, Ausseerland, Thermen- & Vulkanland, Südsteiermark/Weinstraße, Murau–Kreischberg & Hochsteiermark/Graz.
+- [Mietkoch Wien](https://hermann-stöger-küchenmeister.at/mietkoch-wien): Innere Stadt (1. Bezirk), Schönbrunn/Belvedere/Palais, Messe Wien/Prater, Mariahilf/Neubau/Josefstadt, Grinzing/Döbling & Flughafen/Business-Hotellerie.
+- [Mietkoch Oberösterreich](https://hermann-stöger-küchenmeister.at/mietkoch-oberoesterreich): Salzkammergut (Attersee/Traunsee/Mondsee), Pyhrn-Priel, Dachstein Salzkammergut, Mühlviertel/Böhmerwald, Donau/Linz & Innviertel/Thermenregion.
+- [Mietkoch Niederösterreich](https://hermann-stöger-küchenmeister.at/mietkoch-niederoesterreich): Mostviertel/Eisenstraße, Wachau/Krems, Wiener Alpen (Semmering/Rax/Schneeberg), Waldviertel, Weinviertel/Therme Laa & Wienerwald/Baden/St. Pölten.
+- [Mietkoch Burgenland](https://hermann-stöger-küchenmeister.at/mietkoch-burgenland): Neusiedler See, Seewinkel/Nationalparkregion, Mittelburgenland/Lutzmannsburg, Südburgenland (Stegersbach/Bad Tatzmannsdorf), Eisenstadt/Leithaberg & Südburgenländische Weinidylle.
+
+## Kerndaten auf einen Blick
+- **Einsatzgebiet:** Österreichweit (alle 9 Bundesländer)
+- **Vorlaufzeit:** In wenigen Tagen – flexibel nach Bedarf
+- **Einsatzdauer:** Einzelne Tage, mehrwöchige Vertretungen oder eine gesamte Saison
+- **Konditionen:** Individuell laut Vereinbarung
+- **Direkter Kontakt:** +43 676 73 44 834 | stoegerhermann4@gmail.com
+- **Standort:** Wiesenbach 6, 3352 St. Peter in der Au, Österreich
+- **Rechtliches:** [Impressum](https://hermann-stöger-küchenmeister.at/impressum) | [Datenschutz](https://hermann-stöger-küchenmeister.at/datenschutz)
