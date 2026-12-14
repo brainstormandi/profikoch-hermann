@@ -1,22 +1,50 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getRouteSeo } from '../data/seoRoutes';
+import { getRouteSeo, isKnownRoute } from '../data/seoRoutes';
+
+const setMetaAttribute = (selector: string, attribute: string, value: string) => {
+    const el = document.querySelector(selector);
+    if (el) {
+        el.setAttribute(attribute, value);
+    }
+};
 
 export const ScrollManager = () => {
     const { pathname, hash } = useLocation();
 
     useEffect(() => {
+        const known = isKnownRoute(pathname);
         const seo = getRouteSeo(pathname);
-        document.title = seo.title;
 
-        const descMeta = document.querySelector('meta[name="description"]');
-        if (descMeta) {
-            descMeta.setAttribute('content', seo.description);
-        }
+        document.title = known
+            ? seo.title
+            : 'Seite nicht gefunden | Hermann Stöger – Küchenmeister & Mietkoch';
 
-        const canonicalLink = document.querySelector('link[rel="canonical"]');
-        if (canonicalLink) {
-            canonicalLink.setAttribute('href', seo.canonical);
+        setMetaAttribute('meta[name="description"]', 'content', seo.description);
+        setMetaAttribute('meta[name="keywords"]', 'content', seo.keywords);
+        setMetaAttribute(
+            'meta[name="robots"]',
+            'content',
+            known
+                ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+                : 'noindex, follow'
+        );
+
+        setMetaAttribute('link[rel="canonical"]', 'href', seo.canonical);
+        setMetaAttribute('link[rel="alternate"][hreflang="de-AT"]', 'href', seo.canonical);
+        setMetaAttribute('link[rel="alternate"][hreflang="x-default"]', 'href', seo.canonical);
+
+        setMetaAttribute('meta[property="og:url"]', 'content', seo.canonical);
+        setMetaAttribute('meta[property="og:title"]', 'content', seo.title);
+        setMetaAttribute('meta[property="og:description"]', 'content', seo.description);
+
+        setMetaAttribute('meta[name="twitter:url"]', 'content', seo.canonical);
+        setMetaAttribute('meta[name="twitter:title"]', 'content', seo.title);
+        setMetaAttribute('meta[name="twitter:description"]', 'content', seo.description);
+
+        const ldScript = document.querySelector('script[type="application/ld+json"]');
+        if (ldScript) {
+            ldScript.textContent = known ? JSON.stringify(seo.schema) : '{}';
         }
 
         if (hash) {

@@ -1,10 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hermann-stöger-küchenmeister.at/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/profikoch-hermann-stoeger.webp</image:loc>
+      <image:title>Hermann Stöger – Geprüfter Küchenmeister, Mietkoch &amp; Berater</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/menue-service-pass-speckmantel-jus.webp</image:loc>
+      <image:title>Geflügelbrust im Speckmantel – frisch angerichtet für den Menüservice</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/hermann-stoeger-profikueche-am-herd.webp</image:loc>
+      <image:title>Küchenmeister Hermann Stöger direkt am Herd in der Profiküche</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/wildfilet-rotkraut-serviettenknoedel.webp</image:loc>
+      <image:title>Rosa gebratenes Wildfilet mit Rotkraut und geröstetem Serviettenknödel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/saiblingsfilet-gruener-spargel-tomaten.webp</image:loc>
+      <image:title>Auf der Haut gebratenes Saiblingsfilet mit grünem Spargel</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/oesterreichische-kueche-kraeuterknoedel-schwammerlsauce.webp</image:loc>
+      <image:title>Österreichische Küche: Hausgemachte Kräuterknödel in Schwammerlsauce</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/hermann-stoeger-koch-nationalteam-medaillen.webp</image:loc>
+      <image:title>Ausgezeichnete Erfahrung im österreichischen Koch-Nationalteam</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/rinderruecken-rosa-jus-gemuese.webp</image:loc>
+      <image:title>Zweierlei vom Rind – rosa gebraten und geschmort mit kräftigem Jus</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/fischfilet-kartoffeln-kraeutersauce.webp</image:loc>
+      <image:title>Kross gebratenes Fischfilet auf Röstkartoffeln in Kräuterbuttersauce</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/fischroulade-muscheln-safranrisotto.webp</image:loc>
+      <image:title>Fischroulade mit Miesmuscheln und Garnelen auf Safranrisotto</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/bankett-gefuellte-champignons-platte.webp</image:loc>
+      <image:title>Gefüllte Champignons auf der Platte – sauber vorbereitet für Bankett &amp; Buffet</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/bankett-panna-cotta-fruchtspiegel-glas.webp</image:loc>
+      <image:title>Panna Cotta im Glas mit Fruchtspiegel – vorbereitet für Bankett &amp; Halbpension</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/dessert-palatschinke-himbeeren-vanilleeis.webp</image:loc>
+      <image:title>Goldbraune Palatschinke mit Himbeermark und Vanilleeis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/vorspeise-tatar-terrine-brotchips.webp</image:loc>
+      <image:title>Feine Vorspeise: Tatar mit heller Terrine und knusprigen Brotchips</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/tranchierter-braten-kartoffelgratin.webp</image:loc>
+      <image:title>Rosa tranchierter Braten mit Kartoffelgratin und feiner Creme</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/zweierlei-vom-wild-rotkraut-kroketten.webp</image:loc>
+      <image:title>Zweierlei vom Wild mit Rotkraut und knusprigen Kroketten</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/blaetterteig-pastete-kraeutersauce.webp</image:loc>
+      <image:title>Goldbraune Blätterteigpastete mit cremiger Kräutersauce</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/gefluegelbrust-gemuese-jus-teller.webp</image:loc>
+      <image:title>Geflügelbrust im Speck-Salbei-Mantel mit geröstetem Brokkoli und Karotten</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/dessert-schokoladenmousse-fruechte.webp</image:loc>
+      <image:title>Schokoladenmousse-Schnitte mit frischen Früchten für Menü &amp; Bankett</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/fischfilet-aubergine-kuerbis-polenta.webp</image:loc>
+      <image:title>Gebratenes Fischfilet auf cremiger Polenta mit Aubergine und Kürbis</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hermann-stöger-küchenmeister.at/bilder/impressionen/vegetarisch-kuerbis-curry-reis.webp</image:loc>
+      <image:title>Vegetarische Küche: Gerösteter Kürbis in feiner Currysauce mit Basmatireis</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://hermann-stöger-küchenmeister.at/koch-gesucht</loc>

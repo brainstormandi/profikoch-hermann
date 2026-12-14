@@ -1,8 +1,8 @@
-import '@fontsource/inter/300.css';
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
+import '@fontsource/source-sans-3/300.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/500.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
 import '@fontsource/playfair-display/400.css';
 import '@fontsource/playfair-display/400-italic.css';
 import '@fontsource/playfair-display/600.css';
@@ -10,11 +10,13 @@ import '@fontsource/playfair-display/700.css';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ScrollManager } from './components/ScrollManager';
+import { MobileCallBar } from './components/MobileCallBar';
 import { LandingPage } from './pages/LandingPage';
 import { KochGesuchtPage } from './pages/KochGesuchtPage';
 import { RegionPage } from './pages/RegionPage';
 import { Impressum } from './pages/Impressum';
 import { Datenschutz } from './pages/Datenschutz';
+import { NotFoundPage } from './pages/NotFoundPage';
 import './index.css';
 
 export function AppRoutes() {
@@ -35,7 +37,9 @@ export function AppRoutes() {
         <Route path="/mietkoch-burgenland" element={<RegionPage regionSlug="burgenland" />} />
         <Route path="/impressum" element={<Impressum />} />
         <Route path="/datenschutz" element={<Datenschutz />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <MobileCallBar />
     </>
   );
 }

@@ -17,7 +17,7 @@
 
   body {
     @apply bg-background-cream text-primary antialiased selection:bg-primary-red/20 selection:text-primary-red overflow-x-hidden;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Source Sans 3', sans-serif;
   }
 
   h1,
@@ -28,49 +28,33 @@
   h6 {
     @apply font-serif tracking-tight;
   }
-}
 
-@layer components {
-  .glass {
-    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
 
-  .glass-dark {
-    @apply bg-primary/80 backdrop-blur-md border border-white/10 shadow-2xl;
+  p,
+  li {
+    text-wrap: pretty;
   }
 
-  .glass-cream {
-    @apply bg-[#FCF0D5]/90 backdrop-blur-md border border-primary/10 shadow-xl;
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #C1121F;
+    outline-offset: 2px;
   }
 
-  .glass-white {
-    @apply bg-white/95 backdrop-blur-md border border-primary/5 shadow-xl;
+  details summary {
+    list-style: none;
   }
 
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-red;
-  }
-
-  .button-glow {
-    @apply relative overflow-hidden;
-  }
-
-  .button-glow::after {
-    @apply content-[''] absolute top-0 -left-[100%] w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-all duration-500;
-  }
-
-  .button-glow:hover::after {
-    @apply left-[100%];
-  }
-}
-
-@layer utilities {
-  .animation-delay-200 {
-    animation-delay: 0.2s;
-  }
-
-  .animation-delay-500 {
-    animation-delay: 0.5s;
+  details summary::-webkit-details-marker {
+    display: none;
   }
 }
 
@@ -84,38 +68,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-primary/20 rounded-full border-4 border-background-cream hover:bg-primary-red/50 transition-colors;
-}
-
-/* Custom animations */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-.animate-marquee-vertical {
-  animation: marquee-vertical 60s linear infinite;
-}
-
-.animate-marquee-vertical:hover {
-  animation-play-state: paused;
+  @apply bg-primary/20 rounded-full border-4 border-background-cream hover:bg-primary-red/60 transition-colors;
 }
 
 .custom-scrollbar-hidden::-webkit-scrollbar {

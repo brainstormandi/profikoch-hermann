@@ -19,20 +19,17 @@ export const Button: React.FC<ButtonProps> = ({
     children,
     ...props
 }) => {
-    const baseStyles = "inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer";
+    const baseStyles =
+        'inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-red focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
 
     const variants = {
-        primary: "bg-primary-red text-background-cream hover:bg-secondary-red shadow-lg hover:shadow-xl hover:-translate-y-0.5",
-        secondary: "border-2 border-background-cream text-background-cream hover:bg-background-cream hover:text-primary-dark",
-        ghost: "text-support-blue hover:text-primary-red hover:bg-background-cream/10"
+        primary: 'bg-primary-red text-background-cream hover:bg-secondary-red',
+        secondary:
+            'border border-background-cream/80 text-background-cream hover:bg-background-cream hover:text-primary-dark',
+        ghost: 'text-primary hover:text-primary-red hover:bg-primary/5',
     };
 
-    const finalClassName = twMerge(
-        baseStyles,
-        variants[variant],
-        fullWidth && "w-full",
-        className
-    );
+    const finalClassName = twMerge(baseStyles, variants[variant], fullWidth && 'w-full', className);
 
     if (href) {
         return (
@@ -51,10 +48,7 @@ export const Button: React.FC<ButtonProps> = ({
     }
 
     return (
-        <button
-            className={finalClassName}
-            {...props}
-        >
+        <button className={finalClassName} {...props}>
             {children}
         </button>
     );

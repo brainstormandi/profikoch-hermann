@@ -48,9 +48,9 @@ export const REGIONS: RegionData[] = [
         name: 'Salzburg',
         adjective: 'Salzburger',
         title: 'Mietkoch Salzburg',
-        metaTitle: 'Koch gesucht in Salzburg? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht in Salzburg? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Salzburg? Küchenmeister Hermann Stöger unterstützt im Pinzgau, Pongau, Flachgau & der Stadt Salzburg – in wenigen Tagen einsatzbereit.',
+            'Hotel oder Restaurant sucht Koch in Salzburg? Küchenmeister Hermann Stöger hilft im Pinzgau, Pongau, Flachgau & Stadt Salzburg – rasch vor Ort.',
         keywords:
             'Koch gesucht Salzburg, Mietkoch Salzburg, Profikoch Pinzgau, Koch Zell am See, Koch Maria Alm, Hotelküche Salzburg Verstärkung, Küchenmeister Salzburg',
         heroBadge: 'Salzburg · Pinzgau · Pongau · Salzkammergut',
@@ -75,7 +75,7 @@ export const REGIONS: RegionData[] = [
             'Zwischen Juni und Oktober sorgen Wander-, Bike- und Seegäste rund um Zell am See, Maria Alm, Wolfgangsee und Stadt Salzburg für volle Terrassen und Bankette. Flexibler Einsatz für Urlaubsvertretungen, Wochenenden oder durchgehend über die gesamte Sommersaison.',
         regionalAdvantage:
             'Besonderer Vorteil für Salzburger Betriebe: Durch die abgelegte Küchenmeisterprüfung am WIFI Salzburg und mehrjährige Stationen in Maria Alm und Zell am See sind Standards, Gästeerwartungen und saisonale Abläufe im Salzburger Land bestens vertraut.',
-        caseStudyIds: ['hotel-latini', 'restaurant-haller', 'hotel-norica', 'wifi-salzburg'],
+        caseStudyIds: ['hotel-latini', 'restaurant-haller', 'hotel-norica'],
         faqs: [
             {
                 q: 'In welchen Salzburger Regionen ist Hermann Stöger als Mietkoch im Einsatz?',
@@ -105,9 +105,9 @@ export const REGIONS: RegionData[] = [
         name: 'Tirol',
         adjective: 'Tiroler',
         title: 'Mietkoch Tirol',
-        metaTitle: 'Koch gesucht in Tirol? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht in Tirol? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Tirol? Küchenmeister Hermann Stöger springt im Zillertal, Ötztal, Kitzbühel, Pillerseetal & ganz Tirol rasch ein.',
+            'Hotel oder Restaurant sucht Koch in Tirol? Küchenmeister Hermann Stöger springt im Zillertal, Ötztal, Kitzbühel, Pillerseetal & ganz Tirol ein.',
         keywords:
             'Koch gesucht Tirol, Mietkoch Tirol, Hotel sucht Koch Tirol, Profikoch Kitzbühel, Koch Zillertal, Koch Ötztal, Küchenchef auf Zeit Tirol',
         heroBadge: 'Tirol · Kitzbüheler Alpen · Zillertal · Ötztal · Arlberg',
@@ -162,9 +162,9 @@ export const REGIONS: RegionData[] = [
         name: 'Vorarlberg',
         adjective: 'Vorarlberger',
         title: 'Mietkoch Vorarlberg',
-        metaTitle: 'Koch gesucht in Vorarlberg? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht in Vorarlberg? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Vorarlberg? Erfahrener Mietkoch & Küchenmeister für Arlberg (Lech/Zürs), Montafon, Bregenzerwald, Kleinwalsertal & Bodensee.',
+            'Koch gesucht in Vorarlberg? Mietkoch & Küchenmeister Hermann Stöger für Arlberg (Lech/Zürs), Montafon, Bregenzerwald, Kleinwalsertal & Bodensee.',
         keywords:
             'Koch gesucht Vorarlberg, Mietkoch Vorarlberg, Koch Lech Zürs, Koch Montafon, Koch Bregenzerwald, Koch Kleinwalsertal, Bodensee Gastronomie Koch',
         heroBadge: 'Vorarlberg · Arlberg · Montafon · Bregenzerwald · Bodensee',
@@ -219,9 +219,9 @@ export const REGIONS: RegionData[] = [
         name: 'Kärnten',
         adjective: 'Kärntner',
         title: 'Mietkoch Kärnten',
-        metaTitle: 'Koch gesucht in Kärnten? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht in Kärnten? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Kärnten? Mietkoch Hermann Stöger unterstützt am Wörthersee, Millstätter See, Nassfeld, in Bad Kleinkirchheim & ganz Kärnten.',
+            'Koch gesucht in Kärnten? Mietkoch Hermann Stöger unterstützt am Wörthersee, Millstätter See, Nassfeld, in Bad Kleinkirchheim & ganz Kärnten.',
         keywords:
             'Koch gesucht Kärnten, Mietkoch Kärnten, Koch Wörthersee, Koch Bad Kleinkirchheim, Koch Nassfeld, Koch Millstätter See, Saisonkoch Kärnten',
         heroBadge: 'Kärnten · Wörthersee · Millstätter See · Nassfeld · Bad Kleinkirchheim',
@@ -276,9 +276,9 @@ export const REGIONS: RegionData[] = [
         name: 'Steiermark',
         adjective: 'Steirische',
         title: 'Mietkoch Steiermark',
-        metaTitle: 'Koch gesucht in der Steiermark? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht Steiermark? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in der Steiermark? Mietkoch Hermann Stöger für Schladming-Dachstein, Ausseerland, Thermen- & Vulkanland, Südsteiermark & Graz.',
+            'Koch gesucht in der Steiermark? Mietkoch Hermann Stöger hilft in Schladming, Ausseerland, Thermen- & Vulkanland, Südsteiermark & Graz – rasch vor Ort.',
         keywords:
             'Koch gesucht Steiermark, Mietkoch Steiermark, Koch Schladming Dachstein, Koch Ausseerland, Koch Thermenland Steiermark, Koch Südsteiermark, Küchenmeister Steiermark',
         heroBadge: 'Steiermark · Schladming-Dachstein · Ausseerland · Thermen- & Weinland',
@@ -333,9 +333,9 @@ export const REGIONS: RegionData[] = [
         name: 'Wien',
         adjective: 'Wiener',
         title: 'Mietkoch Wien',
-        metaTitle: 'Koch gesucht in Wien? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht in Wien? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Wien? Geprüfter Küchenmeister Hermann Stöger unterstützt Stadthotels, Restaurants, Bankette & Eventküchen in ganz Wien.',
+            'Koch gesucht in Wien? Geprüfter Küchenmeister Hermann Stöger unterstützt Stadthotels, Restaurants, Bankette & Eventküchen in ganz Wien – rasch vor Ort.',
         keywords:
             'Koch gesucht Wien, Mietkoch Wien, Hotel sucht Koch Wien, Restaurant sucht Koch Wien, Bankettkoch Wien, Eventkoch Wien, Küchenmeister Wien',
         heroBadge: 'Wien · Innere Stadt · Stadthotellerie · Event- & Bankettgastronomie',
@@ -390,9 +390,9 @@ export const REGIONS: RegionData[] = [
         name: 'Oberösterreich',
         adjective: 'Oberösterreichische',
         title: 'Mietkoch Oberösterreich',
-        metaTitle: 'Koch gesucht in Oberösterreich? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht Oberösterreich? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Oberösterreich? Mietkoch Hermann Stöger für Salzkammergut, Pyhrn-Priel, Dachstein, Mühlviertel, Donau/Linz & Innviertel.',
+            'Koch gesucht in Oberösterreich? Mietkoch Hermann Stöger für Salzkammergut, Pyhrn-Priel, Dachstein, Mühlviertel, Linz & Thermenregion – rasch vor Ort.',
         keywords:
             'Koch gesucht Oberösterreich, Mietkoch Oberösterreich, Koch Salzkammergut, Koch Attersee Traunsee, Koch Pyhrn Priel, Koch Linz, Koch Mühlviertel',
         heroBadge: 'Oberösterreich · Salzkammergut · Pyhrn-Priel · Mühlviertel · Linz',
@@ -447,9 +447,9 @@ export const REGIONS: RegionData[] = [
         name: 'Niederösterreich',
         adjective: 'Niederösterreichische',
         title: 'Mietkoch Niederösterreich',
-        metaTitle: 'Koch gesucht in Niederösterreich? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Mietkoch Niederösterreich | Koch gesucht · Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch in Niederösterreich? Küchenmeister Hermann Stöger (Standort Mostviertel) für Wachau, Wiener Alpen, Waldviertel, Weinviertel & Wienerwald.',
+            'Koch gesucht in Niederösterreich? Küchenmeister Hermann Stöger (Mostviertel) hilft in Wachau, Wiener Alpen, Wald-, Weinviertel & Wienerwald.',
         keywords:
             'Koch gesucht Niederösterreich, Mietkoch Niederösterreich, Koch Mostviertel, Koch Wachau, Koch Semmering Wiener Alpen, Koch Waldviertel, Küchenmeister Niederösterreich',
         heroBadge: 'Niederösterreich · Heimatstandort Mostviertel · Wachau · Wiener Alpen',
@@ -504,9 +504,9 @@ export const REGIONS: RegionData[] = [
         name: 'Burgenland',
         adjective: 'Burgenländische',
         title: 'Mietkoch Burgenland',
-        metaTitle: 'Koch gesucht im Burgenland? | Mietkoch & Küchenmeister Hermann Stöger',
+        metaTitle: 'Koch gesucht im Burgenland? | Mietkoch Hermann Stöger',
         metaDescription:
-            'Hotel oder Restaurant sucht Koch im Burgenland? Mietkoch Hermann Stöger unterstützt am Neusiedler See, im Seewinkel, in Lutzmannsburg, Stegersbach, Bad Tatzmannsdorf & ganz Burgenland.',
+            'Koch gesucht im Burgenland? Mietkoch Hermann Stöger hilft am Neusiedler See, im Seewinkel, in Lutzmannsburg, Stegersbach & Bad Tatzmannsdorf.',
         keywords:
             'Koch gesucht Burgenland, Mietkoch Burgenland, Koch Neusiedler See, Koch Seewinkel, Koch Stegersbach, Koch Bad Tatzmannsdorf, Koch Lutzmannsburg',
         heroBadge: 'Burgenland · Neusiedler See · Seewinkel · Thermen- & Weinregion',

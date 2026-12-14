@@ -1,7 +1,8 @@
 import { FAQS, type FaqItem } from './faqs';
+import { IMPRESSIONS } from './impressions';
 import { KOCH_GESUCHT_FAQS } from './kochGesuchtContent';
 import { REGIONS, type RegionData } from './regions';
-import { EMAIL, PHONE_HREF, PORTRAIT_OG, SITE_NAME, SITE_URL } from './site';
+import { EMAIL, LAST_UPDATED, PHONE_HREF, PORTRAIT_OG, SITE_NAME, SITE_URL } from './site';
 
 export interface RouteSeo {
     path: string;
@@ -86,13 +87,25 @@ const buildOrganizationNode = () => ({
     '@id': ORG_ID,
     name: SITE_NAME,
     url: `${SITE_URL}/`,
+    logo: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}/bilder/logo.webp`,
+        width: 180,
+        height: 100,
+    },
     image: PORTRAIT_OG,
     telephone: PHONE_HREF.replace('tel:', ''),
     email: EMAIL,
     priceRange: 'Laut Vereinbarung',
+    knowsLanguage: 'de-AT',
     description:
         'Schnelle und verlässliche Küchenunterstützung als Mietkoch und geprüfter Küchenmeister für Hotels und Restaurants sowie professionelles Küchenmanagement, HACCP-Beratung und Menüplanung österreichweit in allen 9 Bundesländern (Wien, Niederösterreich, Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten, Steiermark und Burgenland).',
     address: SHARED_ADDRESS,
+    geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 48.0458,
+        longitude: 14.6247,
+    },
     founder: { '@id': PERSON_ID },
     areaServed: SHARED_AREA_SERVED,
     hasOfferCatalog: SHARED_OFFER_CATALOG,
@@ -128,9 +141,24 @@ const buildWebSiteNode = () => ({
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
-    name: 'Hermann Stöger | Mietkoch, Küchenmanagement & HACCP Beratung',
+    name: 'Hermann Stöger | Mietkoch, Küchenmanagement & HACCP',
     inLanguage: 'de-AT',
     publisher: { '@id': ORG_ID },
+});
+
+const buildImageGalleryNode = (canonical: string) => ({
+    '@type': 'ImageGallery',
+    '@id': `${canonical}#gallery`,
+    name: 'Impressionen aus Küche, Pass und Bankett – Hermann Stöger',
+    image: IMPRESSIONS.map((photo) => ({
+        '@type': 'ImageObject',
+        contentUrl: `${SITE_URL}${photo.src}`,
+        url: `${SITE_URL}${photo.src}`,
+        name: photo.caption,
+        description: photo.alt,
+        width: photo.width,
+        height: photo.height,
+    })),
 });
 
 const buildFaqNode = (canonical: string, faqs: FaqItem[]) => ({
@@ -176,9 +204,14 @@ const buildRegionSeo = (region: RegionData): RouteSeo => {
                     url: canonical,
                     name: region.metaTitle,
                     description: region.metaDescription,
+                    dateModified: LAST_UPDATED,
                     inLanguage: 'de-AT',
                     isPartOf: { '@id': WEBSITE_ID },
                     about: { '@id': ORG_ID },
+                    primaryImageOfPage: {
+                        '@type': 'ImageObject',
+                        url: PORTRAIT_OG,
+                    },
                 },
                 {
                     '@type': 'Service',
@@ -210,9 +243,9 @@ const buildRegionSeo = (region: RegionData): RouteSeo => {
 export const ROUTE_SEO_LIST: RouteSeo[] = [
     {
         path: '/',
-        title: 'Hermann Stöger | Mietkoch, Küchenmanagement & HACCP Beratung',
+        title: 'Hermann Stöger | Mietkoch, Küchenmanagement & HACCP',
         description:
-            'Koch gesucht für Hotel oder Restaurant? Mietkoch & Küchenmeister Hermann Stöger unterstützt österreichweit in allen 9 Bundesländern – schnell & verlässlich.',
+            'Koch gesucht für Hotel oder Restaurant? Mietkoch & Küchenmeister Hermann Stöger hilft österreichweit – plus Küchenmanagement & HACCP Beratung.',
         keywords:
             'Koch gesucht, Hotel sucht Koch, Restaurant sucht Koch, Mietkoch, Profikoch auf Zeit, Küchenmeister, Küchenunterstützung, Wien, Niederösterreich, Oberösterreich, Salzburg, Tirol, Vorarlberg, Kärnten, Steiermark, Burgenland, Österreich, Küchenmanagement, HACCP Beratung, Menüplanung',
         canonical: `${SITE_URL}/`,
@@ -222,13 +255,30 @@ export const ROUTE_SEO_LIST: RouteSeo[] = [
                 buildWebSiteNode(),
                 buildOrganizationNode(),
                 buildPersonNode(),
+                {
+                    '@type': 'WebPage',
+                    '@id': `${SITE_URL}/#webpage`,
+                    url: `${SITE_URL}/`,
+                    name: 'Hermann Stöger | Mietkoch, Küchenmanagement & HACCP',
+                    description:
+                        'Koch gesucht für Hotel oder Restaurant? Mietkoch & Küchenmeister Hermann Stöger hilft österreichweit – plus Küchenmanagement & HACCP Beratung.',
+                    dateModified: LAST_UPDATED,
+                    inLanguage: 'de-AT',
+                    isPartOf: { '@id': WEBSITE_ID },
+                    about: { '@id': ORG_ID },
+                    primaryImageOfPage: {
+                        '@type': 'ImageObject',
+                        url: PORTRAIT_OG,
+                    },
+                },
+                buildImageGalleryNode(`${SITE_URL}/`),
                 buildFaqNode(`${SITE_URL}/`, FAQS),
             ],
         },
     },
     {
         path: '/koch-gesucht',
-        title: 'Koch gesucht? | Mietkoch & Küchenmeister für Hotels & Restaurants in Österreich',
+        title: 'Koch gesucht? Mietkoch für Hotels & Restaurants Österreich',
         description:
             'Hotel oder Restaurant sucht dringend einen Koch? Küchenmeister Hermann Stöger springt österreichweit in allen 9 Bundesländern in wenigen Tagen ein.',
         keywords:
@@ -244,12 +294,17 @@ export const ROUTE_SEO_LIST: RouteSeo[] = [
                     '@type': 'WebPage',
                     '@id': `${SITE_URL}/koch-gesucht#webpage`,
                     url: `${SITE_URL}/koch-gesucht`,
-                    name: 'Koch gesucht? Schnelle & verlässliche Küchenunterstützung für Hotels & Restaurants',
+                    name: 'Koch gesucht? Mietkoch für Hotels & Restaurants Österreich',
                     description:
                         'Kurzfristige Küchenunterstützung durch Mietkoch und Küchenmeister Hermann Stöger für Hotellerie & Gastronomie in Österreich.',
+                    dateModified: LAST_UPDATED,
                     inLanguage: 'de-AT',
                     isPartOf: { '@id': WEBSITE_ID },
                     about: { '@id': ORG_ID },
+                    primaryImageOfPage: {
+                        '@type': 'ImageObject',
+                        url: PORTRAIT_OG,
+                    },
                 },
                 {
                     '@type': 'Service',
@@ -266,6 +321,7 @@ export const ROUTE_SEO_LIST: RouteSeo[] = [
                     { name: 'Startseite', item: `${SITE_URL}/` },
                     { name: 'Koch gesucht?', item: `${SITE_URL}/koch-gesucht` },
                 ]),
+                buildImageGalleryNode(`${SITE_URL}/koch-gesucht`),
                 buildFaqNode(`${SITE_URL}/koch-gesucht`, KOCH_GESUCHT_FAQS),
             ],
         },
@@ -310,6 +366,11 @@ export const ROUTE_SEO_LIST: RouteSeo[] = [
         },
     },
 ];
+
+export const isKnownRoute = (pathname: string): boolean => {
+    const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+    return ROUTE_SEO_LIST.some((r) => r.path === normalized);
+};
 
 export const getRouteSeo = (pathname: string): RouteSeo => {
     const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;

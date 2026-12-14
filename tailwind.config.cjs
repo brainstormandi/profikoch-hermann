@@ -23,8 +23,14 @@ module.exports = {
                 }
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
+                sans: ['Source Sans 3', 'sans-serif'],
                 serif: ['Playfair Display', 'serif'],
+            },
+            fontSize: {
+                xs: ['0.875rem', { lineHeight: '1.35rem' }],
+                sm: ['1rem', { lineHeight: '1.5rem' }],
+                base: ['1.125rem', { lineHeight: '1.65rem' }],
+                lg: ['1.1875rem', { lineHeight: '1.75rem' }],
             },
             backgroundImage: {
                 'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',

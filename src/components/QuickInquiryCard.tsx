@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Phone, Mail, Check, Copy } from 'lucide-react';
+import { Phone, Mail, Check, Copy, ChevronDown } from 'lucide-react';
 import { Button } from './ui/Button';
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '../data/site';
 
@@ -24,7 +24,7 @@ const REGION_OPTIONS = [
 export const QuickInquiryCard = ({
     defaultRegion = 'Salzburg',
     heading = 'Sie suchen aktuell dringend einen Koch für Ihr Hotel oder Restaurant?',
-    subtext = 'Rufen Sie Hermann Stöger direkt an oder senden Sie die Eckdaten für Ihren Einsatz – für eine rasche und unkomplizierte Rückmeldung.',
+    subtext = 'Rufen Sie Hermann Stöger direkt an – oder bereiten Sie in 30 Sekunden die wichtigsten Eckdaten für Ihren Einsatz vor.',
 }: QuickInquiryCardProps) => {
     const [business, setBusiness] = useState('');
     const [region, setRegion] = useState(defaultRegion);
@@ -57,20 +57,16 @@ export const QuickInquiryCard = ({
             setCopied(true);
             window.setTimeout(() => setCopied(false), 2500);
         } catch {
-            // Fallback: trigger mailto if clipboard is unavailable
             window.location.href = mailtoHref;
         }
     };
 
     return (
-        <div className="bg-background-cream text-primary p-8 md:p-10 rounded-[2.5rem] shadow-2xl border border-primary/10">
-            <span className="text-primary-red font-mono text-xs tracking-widest uppercase mb-3 block font-bold">
-                Direkter Kontakt im Akutfall
-            </span>
-            <h3 className="text-2xl md:text-3xl font-serif text-primary mb-3 leading-tight">
+        <div className="bg-white text-primary p-8 md:p-10 rounded-xl shadow-[0_14px_40px_rgba(0,48,73,0.08)]">
+            <h2 className="text-2xl md:text-3xl font-serif text-primary mb-3 leading-tight">
                 {heading}
-            </h3>
-            <p className="text-primary/75 text-base leading-relaxed mb-6">
+            </h2>
+            <p className="text-primary/80 text-base leading-relaxed mb-6">
                 {subtext}
             </p>
 
@@ -78,32 +74,34 @@ export const QuickInquiryCard = ({
                 href={PHONE_HREF}
                 variant="primary"
                 fullWidth
-                className="button-glow text-base md:text-lg py-4 gap-3"
+                className="text-base md:text-lg py-4 gap-3"
                 aria-label={`Hermann Stöger direkt anrufen unter ${PHONE_DISPLAY}`}
             >
                 <Phone className="w-5 h-5 flex-shrink-0" />
                 Jetzt anrufen: {PHONE_DISPLAY}
             </Button>
 
-            <div className="mt-6 pt-6 border-t border-primary/10">
-                <p className="text-xs font-mono uppercase tracking-wider text-primary/60 mb-4 font-semibold">
-                    Oder 30-Sekunden-Schnellanfrage vorbereiten:
-                </p>
-                <div className="space-y-3">
+            <details className="group mt-6 pt-5 border-t border-primary/10">
+                <summary className="flex items-center justify-between gap-3 cursor-pointer text-sm font-medium text-primary hover:text-primary-red transition-colors">
+                    <span>Oder schriftliche Schnellanfrage vorbereiten</span>
+                    <ChevronDown className="w-4 h-4 flex-shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+
+                <div className="mt-5 space-y-3">
                     <input
                         type="text"
                         value={business}
                         onChange={(e) => setBusiness(e.target.value)}
                         placeholder="Hotel / Restaurant & Ort (z. B. Maria Alm)"
                         aria-label="Hotel, Restaurant und Ort"
-                        className="w-full rounded-xl bg-white px-4 py-3 text-sm text-primary placeholder:text-primary/40 border border-primary/15 focus:outline-none focus:border-primary-red"
+                        className="w-full rounded-lg bg-background-cream/35 px-4 py-3 text-sm text-primary placeholder:text-primary/45 border border-primary/15 focus:outline-none focus:border-primary-red"
                     />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <select
                             value={region}
                             onChange={(e) => setRegion(e.target.value)}
                             aria-label="Bundesland auswählen"
-                            className="w-full rounded-xl bg-white px-4 py-3 text-sm text-primary border border-primary/15 focus:outline-none focus:border-primary-red"
+                            className="w-full rounded-lg bg-background-cream/35 px-4 py-3 text-sm text-primary border border-primary/15 focus:outline-none focus:border-primary-red"
                         >
                             {REGION_OPTIONS.map((opt) => (
                                 <option key={opt} value={opt}>
@@ -117,7 +115,7 @@ export const QuickInquiryCard = ({
                             onChange={(e) => setTimeframe(e.target.value)}
                             placeholder="Zeitraum (z. B. 2 Wochen)"
                             aria-label="Gewünschter Zeitraum"
-                            className="w-full rounded-xl bg-white px-4 py-3 text-sm text-primary placeholder:text-primary/40 border border-primary/15 focus:outline-none focus:border-primary-red"
+                            className="w-full rounded-lg bg-background-cream/35 px-4 py-3 text-sm text-primary placeholder:text-primary/45 border border-primary/15 focus:outline-none focus:border-primary-red"
                         />
                     </div>
                     <input
@@ -126,31 +124,31 @@ export const QuickInquiryCard = ({
                         onChange={(e) => setContactInfo(e.target.value)}
                         placeholder="Ihre Telefonnummer & Anliegen (z. B. Posten / Küchenchef)"
                         aria-label="Telefonnummer und Anliegen"
-                        className="w-full rounded-xl bg-white px-4 py-3 text-sm text-primary placeholder:text-primary/40 border border-primary/15 focus:outline-none focus:border-primary-red"
+                        className="w-full rounded-lg bg-background-cream/35 px-4 py-3 text-sm text-primary placeholder:text-primary/45 border border-primary/15 focus:outline-none focus:border-primary-red"
                     />
-                </div>
 
-                <div className="mt-4 flex flex-col sm:flex-row gap-3">
-                    <a
-                        href={mailtoHref}
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-primary/20 bg-white px-6 py-3 text-sm font-medium text-primary hover:border-primary-red hover:text-primary-red transition-colors"
-                    >
-                        <Mail className="w-4 h-4 flex-shrink-0" />
-                        Per E-Mail senden
-                    </a>
-                    <button
-                        type="button"
-                        onClick={handleCopy}
-                        className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/15 px-5 py-3 text-sm font-medium text-primary/75 hover:text-primary hover:border-primary/40 transition-colors"
-                    >
-                        {copied ? <Check className="w-4 h-4 text-primary-red" /> : <Copy className="w-4 h-4" />}
-                        {copied ? 'Kopiert!' : 'Text kopieren'}
-                    </button>
+                    <div className="pt-1 flex flex-col sm:flex-row gap-3">
+                        <a
+                            href={mailtoHref}
+                            className="inline-flex flex-1 items-center justify-center gap-2 rounded-md border border-primary/25 bg-white px-5 py-3 text-sm font-medium text-primary hover:border-primary-red hover:text-primary-red transition-colors"
+                        >
+                            <Mail className="w-4 h-4 flex-shrink-0" />
+                            Per E-Mail senden
+                        </a>
+                        <button
+                            type="button"
+                            onClick={handleCopy}
+                            className="inline-flex items-center justify-center gap-2 rounded-md border border-primary/20 px-4 py-3 text-sm font-medium text-primary/80 hover:text-primary hover:border-primary/40 transition-colors"
+                        >
+                            {copied ? <Check className="w-4 h-4 text-primary-red" /> : <Copy className="w-4 h-4" />}
+                            {copied ? 'Kopiert!' : 'Text kopieren'}
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </details>
 
-            <p className="mt-5 text-center text-xs font-mono uppercase tracking-wider text-primary/50">
-                Einsatz in ganz Österreich · Konditionen laut Vereinbarung
+            <p className="mt-5 text-xs text-primary/65">
+                Einsatz österreichweit · Konditionen laut Vereinbarung
             </p>
         </div>
     );

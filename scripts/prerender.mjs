@@ -57,6 +57,14 @@ function injectMeta(template, route, appHtml) {
     `<link rel="canonical" href="${safeCanonical}" />`
   );
   html = html.replace(
+    /<link rel="alternate" hreflang="de-AT" href="[^"]*"\s*\/?>/,
+    `<link rel="alternate" hreflang="de-AT" href="${safeCanonical}" />`
+  );
+  html = html.replace(
+    /<link rel="alternate" hreflang="x-default" href="[^"]*"\s*\/?>/,
+    `<link rel="alternate" hreflang="x-default" href="${safeCanonical}" />`
+  );
+  html = html.replace(
     /<meta property="og:url" content="[^"]*"\s*\/?>/,
     `<meta property="og:url" content="${safeCanonical}" />`
   );
@@ -69,16 +77,16 @@ function injectMeta(template, route, appHtml) {
     `<meta property="og:description" content="${safeDescAttr}" />`
   );
   html = html.replace(
-    /<meta property="twitter:url" content="[^"]*"\s*\/?>/,
-    `<meta property="twitter:url" content="${safeCanonical}" />`
+    /<meta name="twitter:url" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:url" content="${safeCanonical}" />`
   );
   html = html.replace(
-    /<meta property="twitter:title" content="[^"]*"\s*\/?>/,
-    `<meta property="twitter:title" content="${safeTitleAttr}" />`
+    /<meta name="twitter:title" content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${safeTitleAttr}" />`
   );
   html = html.replace(
-    /<meta property="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/,
-    `<meta property="twitter:description" content="${safeDescAttr}" />`
+    /<meta name="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:description" content="${safeDescAttr}" />`
   );
   html = html.replace(
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
